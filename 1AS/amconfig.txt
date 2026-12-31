@@ -1,0 +1,8 @@
+[version]
+2
+[clips]
+0
+C:\SiteRedo2000\1AS
+[regressi]
+?
+?
