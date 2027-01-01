@@ -1,348 +1,61 @@
 <!DOCTYPE html>
-<html dir="ltr" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prof.Tchikou-Physique-Chimie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prof. Tchikou – Physique-Chimie</title>
 <link rel="icon" type="image/png" href="RedoFavIcon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #060a1e;
-  --ink: #e9edff;
-  --ink-soft: #a3acd6;
-  --margin: #ff7a6b;
-  --hl: #e6b94d;
-  --wa: #25d366;
-  --dark: #0a0f2c;
-  --u: 32px;
-  --sky1: #17225e; --sky2: #2b1558;
-}
-:root[data-sky="violet"] { --paper: #0f0623; --sky1: #3a1670; --sky2: #5a1f6e; --dark: #150a2e; }
-:root[data-sky="noir"]   { --paper: #010103; --sky1: #0b0d1c; --sky2: #12091c; --dark: #05050c; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background:
-    radial-gradient(ellipse at 15% 8%, var(--sky1) 0%, transparent 55%),
-    radial-gradient(ellipse at 88% 92%, var(--sky2) 0%, transparent 50%),
-    var(--paper);
-  background-attachment: fixed;
-  transition: background-color .6s;
-  color: var(--ink);
-  font-family: 'Instrument Sans', system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: var(--u);
-  min-height: 100vh;
-}
-.page {
-  position: relative;
-  max-width: 820px;
-  margin: 0 auto;
-  z-index: 1;
-  padding: 64px 24px 32px;
-}
-.sky { position: fixed; top: 16px; right: 16px; z-index: 2; display: flex; gap: 10px; }
-.sky button {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.45);
-  cursor: pointer; transition: transform .2s, border-color .2s;
-}
-.sky button:hover { transform: scale(1.15); }
-.sky button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
-.sky [data-set="bleu"]   { background: radial-gradient(circle at 30% 30%, #3b4fb8, #0a1238); }
-.sky [data-set="violet"] { background: radial-gradient(circle at 30% 30%, #8a3fd1, #1c0838); }
-.sky [data-set="noir"]   { background: radial-gradient(circle at 30% 30%, #2a2c3a, #000); }
-#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-
-/* ── En-tête ── */
-h1 {
-  font-family: 'Young Serif', serif;
-  font-weight: 400;
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
-  line-height: 64px;
-  letter-spacing: -.01em;
-}
-.role { font-size: 1.1rem; color: var(--ink-soft); }
-.contacts {
-  list-style: none;
-  margin: 32px 0 0 -10px;
-  display: flex; flex-wrap: wrap; column-gap: 12px;
-}
-.contacts a {
-  display: inline-block;
-  padding: 0 10px;
-  line-height: 32px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 50% / 0 100%;
-  transition: background-size .25s, color .25s;
-}
-.contacts a:hover { background-size: 100% 100%; color: var(--dark); }
-.wa {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--wa);
-  border: 1.5px solid var(--wa);
-  border-radius: 999px;
-  padding: 0 14px;
-  line-height: 30px;
-  margin-top: 1px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background .2s, color .2s;
-}
-.wa svg { width: 18px; height: 18px; }
-.contacts a.wa { padding: 0 14px; line-height: 30px; }
-.contacts a.wa:hover { background: var(--wa); color: var(--dark); }
-
-/* ── Section ── */
-section { margin-top: 64px; }
-h2 {
-  font-family: 'Young Serif', serif;
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: var(--u);
-  display: inline-block;
-  /* double soulignement rouge, comme au titre d'un cours */
-  border-bottom: 3px double var(--margin);
-  padding-bottom: 0;
-}
-.sub { color: var(--ink-soft); }
-.social { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
-.social a {
-  display: inline-flex; align-items: center; gap: 8px;
-  line-height: 30px; padding: 0 14px;
-  border: 1.5px solid transparent;
-  border-radius: 6px;
-  text-decoration: none; font-weight: 500;
-  background: var(--paper);
-  transition: background .2s, color .2s;
-}
-.social a { color: #fff; }
-.social a.yt { background: #e62117; }
-.social a.tt { background: #000; border-color: rgba(255,255,255,.35); }
-.social a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
-.social a.yt:hover { background: #c4180f; }
-.social a.tt:hover { background: #222; }
-.social svg { width: 16px; height: 16px; }
-
-h3 { font-size: 1rem; font-weight: 600; margin-top: 64px; }
-.levels { list-style: none; margin-top: 0; }
-.levels a {
-  display: flex; align-items: center; gap: 24px;
-  min-height: 64px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(233,237,255,.3);
-  position: relative;
-  background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 50% / 0 100%;
-  transition: background-size .3s;
-}
-.levels a:hover { background-size: 100% 100%; }
-.levels .lvl {
-  font-family: 'Young Serif', serif;
-  font-size: 2rem;
-  min-width: 112px;
-  line-height: 1;
-  padding-left: 8px;
-}
-.levels .name { font-size: 1.05rem; color: var(--ink-soft); }
-.levels a:hover .name, .levels a:hover .lvl { color: var(--dark); }
-
-/* ── Citation ── */
-blockquote {
-  margin: 96px auto 0;
-  font-family: 'Young Serif', serif;
-  font-size: 1.2rem;
-  line-height: 1.7;
-  max-width: 34ch;
-  text-align: center;
-  text-wrap: balance;
-  padding: 8px 0;
-  border-top: 1px solid rgba(233,237,255,.3);
-  border-bottom: 1px solid rgba(233,237,255,.3);
-}
-footer { margin-top: 64px; text-align: center; color: var(--ink-soft); font-size: .85rem; }
-.visits {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 8px; padding: 0 14px; line-height: 28px;
-  border: 1px solid rgba(233,237,255,.3);
-  border-radius: 999px;
-}
-.visits[hidden] { display: none; }
-.visits svg { width: 16px; height: 16px; }
-.visits b { color: var(--hl); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-@media (max-width: 560px) {
-  .page { padding: 40px 16px 24px; }
-  .levels .lvl { min-width: 84px; font-size: 1.6rem; }
-  .contacts { flex-direction: column; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
-}
+  :root { --bg:#0f1b2d; --panel:#17263d; --gold:#d4af5f; --light:#f5e9cc; --muted:#b8c2d3; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--light); font-family:system-ui,sans-serif; min-height:100vh; display:grid; place-items:center; padding:2rem 1rem; }
+  main { width:100%; max-width:760px; text-align:center; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; direction:rtl; }
+  .choice { direction:ltr; display:flex; flex-direction:column; align-items:center; gap:.8rem; padding:2rem 1rem; background:var(--panel); border:1px solid #d4af5f55; border-radius:16px; color:inherit; text-decoration:none; transition:border-color .2s, transform .2s; }
+  .choice:hover, .choice:focus-visible { border-color:var(--gold); transform:translateY(-3px); }
+  .logo { width:84px; height:84px; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:var(--bg); font:700 2rem 'Playfair Display',serif; }
+  .name { font:700 2rem/1.4 'Playfair Display',serif; }
+  .job { font-size:1.15rem; color:var(--muted); }
+  [lang="ar"] .name { font:700 2.4rem/1.4 'Amiri',serif; }
+  [lang="ar"] .job { font:1.6rem/1.5 'Amiri',serif; }
+  h2 { margin:3rem 0 1rem; font:500 1.4rem 'Playfair Display',serif; color:var(--gold); }
+  ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem 1.8rem; }
+  li a { color:var(--light); text-underline-offset:4px; text-decoration-color:var(--gold); }
+  footer { margin-top:3rem; font-size:.85rem; color:var(--muted); }
+  a:focus-visible { outline:2px solid var(--light); outline-offset:3px; }
+  @media (max-width:560px) { .choices { grid-template-columns:1fr; } }
 </style>
-<meta name="generator" content="Namo WebEditor(Trial)">
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="sky" role="group" aria-label="Couleur du ciel">
-  <button type="button" data-set="bleu" title="Bleu nuit" aria-label="Ciel bleu nuit" aria-pressed="true"></button>
-  <button type="button" data-set="violet" title="Violet" aria-label="Ciel violet" aria-pressed="false"></button>
-  <button type="button" data-set="noir" title="Noir profond" aria-label="Ciel noir profond" aria-pressed="false"></button>
-</div>
-<main class="page">
+<main>
+  <div class="choices">
+    <a class="choice" href="PageAR.html" lang="ar">
+      <span class="logo" lang="fr">AR</span>
+      <span class="name" dir="rtl">تشيكو رضوان</span>
+      <span class="job" dir="rtl">أستاذ العلوم الفيزيائية</span>
+    </a>
+    <a class="choice" href="PageFR.html" lang="fr">
+      <span class="logo">FR</span>
+      <span class="name">TCHIKOU Redhouane</span>
+      <span class="job">Professeur de physique-chimie</span>
+    </a>
+  </div>
 
-  <header>
-    <h1>TCHIKOU Redhouane</h1>
-    <p class="role">Professeur de physique-chimie</p>
-    <ul class="contacts">
-      <li><a href="mailto:redo009@gmail.com">redo009@gmail.com</a></li>
-      <li><a href="tel:+213779077224">+213 779 077 224</a></li>
-      <li><a href="https://redo2000.github.io/" target="_blank" rel="noopener">redo2000.github.io</a></li>
-      <li>
-        <a class="wa" href="https://wa.me/213779077224" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0
-1 1 12 20.2z"/></svg>
-          WhatsApp
-        </a>
-      </li>
-    </ul>
-  </header>
+  <h2>Contact</h2>
+  <ul>
+    <li><a href="mailto:redo009@gmail.com">redo009@gmail.com</a></li>
+    <li><a href="tel:+213779077224">+213 779 077 224</a></li>
+    <li><a href="https://redo2000.github.io/">redo2000.github.io</a></li>
+    <li><a href="https://wa.me/213779077224" target="_blank" rel="noopener">WhatsApp</a></li>
+  </ul>
 
-  <section aria-labelledby="fr">
-    <h2 id="fr">Programme français</h2>
-    <p class="sub">Cours, exercices et vidéos pour le lycée.</p>
-    <div class="social">
-      <a class="yt" href="http://www.youtube.com/@redo_2000" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-        YouTube
-      </a>
-      <a class="tt" href="https://www.tiktok.com/@redo2000?_t=8oNTsvc8h5Z&amp;_r=1" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 3a5.4 5.4 0 0 1-5.3-5H10.5v13.7a2.6 2.6 0 1 1-2.6-2.5 2.7 2.7 0 0 1 .8.1V5.5a6.5 6.5 0 0 0-.8-.05A6.4 6.4 0 0 0 1.5 11.9a6.4 6.4 0 0 0 6.4 6.4 6.4 6.4 0 0 0 6.4-6.4V8.2A9.2 9.2 0 0 0 19.6 9V5.2A5.4 5.4 0 0 1 19.6 3z"/></svg>
-        TikTok
-      </a>
-    </div>
-
-    <h3>Lycée : physique-chimie</h3>
-    <ul class="levels">
-      <li><a href="2nde.html"><span class="lvl">2de</span><span class="name">Seconde</span></a></li>
-      <li><a href="Premiere.html"><span class="lvl">1re</span><span class="name">Première</span></a></li>
-      <li><a href="Terminale.html"><span class="lvl">Tle</span><span class="name">Terminale</span></a></li>
-    </ul>
-
-    <h3>Lycée : enseignement scientifique</h3>
-    <ul class="levels">
-      <li><a href="PremiereES.html"><span class="lvl">1re ES</span><span class="name">Première</span></a></li>
-      <li><a href="TerminaleES.html"><span class="lvl">Tle ES</span><span class="name">Terminale</span></a></li>
-    </ul>
-  </section>
-
-  <blockquote>Si vous voyez une erreur, corrigez-la… car rares sont ceux qui ne se trompent pas.</blockquote>
-
-  <footer>
-    <p class="visits" id="visits" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Visiteurs : <b id="visit-count">…</b></span>
-    </p>
-    <p>TR Production · Mis à jour <span id="footer-date"></span></p>
-  </footer>
+  <footer>TR Production · Mis à jour <span id="footer-date">Janvier 2027</span></footer>
 </main>
 <script>
-  const mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const mois = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
   const now = new Date();
   document.getElementById("footer-date").textContent = mois[now.getMonth()] + " " + now.getFullYear();
-</script>
-<script>
-/* Compteur de visites : CounterAPI v2.
-   WORKSPACE et NAME doivent correspondre à ce qui est affiché dans app.counterapi.dev
-   (menu Workspaces pour le workspace, menu Counters pour le nom du compteur). */
-(function () {
-  const WORKSPACE = 'redhouane-tchikous-team-6328';
-  const NAME = 'visites';
-  const API_KEY = ''; /* à remplir seulement si la console affiche une erreur 401 */
-  let deja = false;
-  try { deja = localStorage.getItem('visite-comptee') === '1'; } catch (e) {}
-  const url = 'https://api.counterapi.dev/v2/' + WORKSPACE + '/' + NAME + (deja ? '' : '/up');
-  const opts = API_KEY ? { headers: { Authorization: 'Bearer ' + API_KEY } } : {};
-  fetch(url, opts)
-    .then(r => r.json())
-    .then(d => {
-      const x = (d && d.data) || d || {};
-      const n = Number(x.count ?? x.value ?? (x.up_count - (x.down_count || 0)));
-      if (!Number.isFinite(n)) { console.warn('Compteur : réponse inattendue', d); return; }
-      document.getElementById('visit-count').textContent = n.toLocaleString('fr-FR');
-      document.getElementById('visits').hidden = false;
-      try { localStorage.setItem('visite-comptee', '1'); } catch (e) {}
-    })
-    .catch(e => console.warn('Compteur indisponible :', e));
-})();
-</script>
-<script>
-(function () {
-  const c = document.getElementById('stars'), ctx = c.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w, h, stars = [], meteors = [], next = 2500;
-  function init() {
-    const d = Math.min(window.devicePixelRatio || 1, 2);
-    w = innerWidth; h = innerHeight;
-    c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.round(w * h / 4500);
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      r: Math.random() < .08 ? 1.6 + Math.random() : .4 + Math.random() * .9,
-      p: Math.random() * 6.28, v: .6 + Math.random() * 2.2,
-      t: Math.random() < .15 ? 'g' : (Math.random() < .5 ? 'w' : 'b')
-    }));
-    draw(0);
-  }
-  function draw(t) {
-    ctx.clearRect(0, 0, w, h);
-    for (const s of stars) {
-      const a = still ? .8 : .25 + .75 * (.5 + .5 * Math.sin(s.p + t * .001 * s.v));
-      ctx.globalAlpha = a;
-      ctx.fillStyle = s.t === 'g' ? '#ffe9a8' : s.t === 'b' ? '#bcd0ff' : '#ffffff';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
-      if (s.r > 1.5) {
-        ctx.globalAlpha = a * .5; ctx.fillRect(s.x - s.r * 3.5, s.y - .4, s.r * 7, .8);
-        ctx.fillRect(s.x - .4, s.y - s.r * 3.5, .8, s.r * 7);
-      }
-    }
-    if (!still) {
-      if (t > next) {
-        const a = .35 + Math.random() * .35, sp = 7 + Math.random() * 5;
-        meteors.push({ x: Math.random() * w * .9, y: Math.random() * h * .45,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, len: 90 + Math.random() * 90 });
-        next = t + 3500 + Math.random() * 5500;
-      }
-      meteors = meteors.filter(m => m.life > 0 && m.x < w + 200 && m.y < h + 200);
-      for (const m of meteors) {
-        m.x += m.vx; m.y += m.vy; m.life -= .012;
-        const k = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / k * m.len, ty = m.y - m.vy / k * m.len;
-        const g = ctx.createLinearGradient(tx, ty, m.x, m.y);
-        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,1)');
-        ctx.globalAlpha = Math.max(m.life, 0);
-        ctx.strokeStyle = g; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 6.283); ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-  }
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(init, 150); });
-  const btns = document.querySelectorAll('.sky button'), root = document.documentElement;
-  function setSky(n, save) {
-    if (n === 'bleu') root.removeAttribute('data-sky'); else root.setAttribute('data-sky', n);
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === n)));
-    if (save) { try { localStorage.setItem('sky', n); } catch (e) {} }
-  }
-  btns.forEach(b => b.addEventListener('click', () => setSky(b.dataset.set, true)));
-  try { const v = localStorage.getItem('sky'); if (v) setSky(v, false); } catch (e) {}
-  init(); if (!still) requestAnimationFrame(draw);
-})();
 </script>
 </body>
 </html>
